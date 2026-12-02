@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Превью главной страницы «У полки». Найти товар, сканировать штрихкод или позвать сотрудника.">
+  <title>Три действия · У полки</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
+</head>
+<body class="preview-menu">
+  <a class="skip body-1" href="#content">К действиям в магазине</a>
+  <header class="top">
+    <div class="brand heading-5"><span class="brand-mark" aria-hidden="true"><span></span></span>У полки</div>
+    <button class="city button-sm" type="button" aria-haspopup="dialog" aria-label="Город Москва. Изменить город" data-open-city>
+      <span class="pin" aria-hidden="true"></span><span data-city-name>Москва</span>
+    </button>
+  </header>
+  <main id="content" class="stage" tabindex="-1">
+    <div class="main-layout">
+      <h1 class="heading-3 hero-title">Ваш помощник <span class="hero-tail">в <span class="brand-word">магазине</span></span></h1>
+      <figure class="art art--shelf" aria-hidden="true"><img src="assets/header-shelf.webp" width="836" height="194" alt=""></figure>
+      <nav class="tasks" aria-label="Действия в магазине">
+        <a class="task task--find button-lg" href="http://127.0.0.1:3214/catalog?store=demo-store">
+          <span class="task-icon"><img src="assets/action-find.webp" width="128" height="128" alt=""></span>
+          <span class="task-label">Найти товар</span><span class="task-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="task task--scan button-lg" href="http://127.0.0.1:3214/scan?store=demo-store">
+          <span class="task-icon"><img src="assets/action-scan.webp" width="128" height="128" alt=""></span>
+          <span class="task-label">Сканировать штрихкод</span>
+        </a>
+        <button class="task task--help button-lg" type="button" aria-haspopup="dialog" data-open-help>
+          <span class="task-icon"><img src="assets/action-help.webp" width="128" height="128" alt=""></span>
+          <span class="task-label">Позвать сотрудника</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+  <dialog id="city-picker" aria-labelledby="city-title">
+    <div class="dialog-content">
+      <header class="dialog-header">
+        <h2 id="city-title" class="heading-5">Ваш город</h2>
+        <form method="dialog"><button class="icon-button heading-6" type="submit" aria-label="Закрыть выбор города">×</button></form>
+      </header>
+      <label for="city-search" class="sr">Найти город</label>
+      <input id="city-search" class="city-search body-3" type="search" autocomplete="off" placeholder="Найти город">
+      <h3 class="heading-6" data-cities-title>Популярные города</h3>
+      <div class="city-list">
+        <button class="dialog-button button-md" type="button" data-city="Москва">Москва</button>
+        <button class="dialog-button button-md" type="button" data-city="Санкт-Петербург">Санкт-Петербург</button>
+        <button class="dialog-button button-md" type="button" data-city="Краснодар">Краснодар</button>
+        <button class="dialog-button button-md" type="button" data-city="Казань">Казань</button>
+        <button class="dialog-button button-md" type="button" data-city="Новосибирск">Новосибирск</button>
+        <button class="dialog-button button-md" type="button" data-city="Екатеринбург">Екатеринбург</button>
+      </div>
+      <p class="body-3" role="status" data-city-status></p>
+    </div>
+  </dialog>
+  <dialog id="help-picker" aria-labelledby="help-title" aria-describedby="help-meeting">
+    <div class="dialog-content">
+      <h2 id="help-title" class="heading-5">Ищем сотрудника</h2>
+      <p id="help-meeting" class="body-3">Место встречи у входа.</p>
+      <p class="caption-2 demo-note">Демонстрация вызова.</p>
+      <form method="dialog"><button class="dialog-button button-md" type="submit">Отменить запрос</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

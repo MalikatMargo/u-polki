@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --canvas: #fdeff3;
+  --surface: #fffafb;
+  --white: #fff;
+  --ink: #261d1b;
+  --muted: #594942;
+  --brand: #e52322;
+  --red: #ae1824;
+  --red-dark: #8e1520;
+  --pink: #ffe7ee;
+  --green: #006b37;
+  --mint: #eaf7ed;
+  --mint-ink: #075e32;
+  --line: #e9d1db;
+  --focus: #184b9b;
+  --shadow: 0 3px 10px #5b182413;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 1rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+button, select, input { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+a { color: var(--red); text-underline-offset: .17em; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: fixed; z-index: 10; top: .75rem; left: .75rem; padding: .75rem 1rem; background: var(--white); border-radius: .75rem; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.header-inner { display: flex; align-items: center; gap: .75rem 1rem; justify-content: space-between; margin: 0 auto; padding: .75rem var(--gutter); min-height: 4.15rem; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; flex: none; color: var(--red); text-decoration: none; font-size: 1.25rem; font-weight: 850; letter-spacing: -.045em; line-height: 1.05; overflow-wrap: normal; }
+.brand-mark { position: relative; width: 2rem; height: 2rem; background: var(--brand); border-radius: .65rem; flex: none; }
+.brand-mark::before { content: ''; position: absolute; inset: 29% 25% 24%; border: 2px solid var(--white); border-radius: 3px; background: linear-gradient(transparent 44%, var(--white) 44% 56%, transparent 56%); }
+.brand-mark::after { content: ''; position: absolute; width: 25%; height: 16%; left: 62%; top: 16%; border-radius: 90% 12% 90% 12%; background: #128044; box-shadow: 0 0 0 1px var(--white); transform: rotate(-20deg); }
+.header-shelf { width: clamp(6.75rem, 17vw, 12rem); height: auto; object-fit: contain; align-self: end; }
+@keyframes shelf-lift { 0%, 90%, 100% { transform: translateY(0); } 94% { transform: translateY(-4px); } }
+@keyframes reveal { from { opacity: .4; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .header-shelf { animation: shelf-lift 5.5s ease-in-out infinite; }
+}

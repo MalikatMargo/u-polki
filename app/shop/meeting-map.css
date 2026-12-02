@@ -1,0 +1,331 @@
+.meeting-map {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  border-radius: 16px;
+  border: 2px solid #746960;
+  background: #fffdf8;
+  color: #211b18;
+}
+
+.meeting-map__caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 13px 15px 0;
+  line-height: 1.4;
+}
+.meeting-map__caption strong { font-size: 1.1875rem; line-height: 1.3; }
+.meeting-map__caption span { color: #423832; font-size: 1rem; }
+.meeting-map__direction {
+  margin: 4px 15px 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #231c19;
+  hyphens: none;
+  text-wrap: balance;
+}
+.meeting-map__pan-hint {
+  margin: 6px 15px 0;
+  color: #423832;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.meeting-map__paper {
+  --paper: #fffdf8;
+  --plaster: #463f39;
+  --floor: #fff;
+  min-width: 0;
+  padding: 18px 16px 27px;
+  border-radius: inherit;
+  overflow-x: auto;
+}
+
+.meeting-map__floor {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.52;
+  min-inline-size: 17rem;
+  min-height: 20rem;
+  border: solid var(--plaster);
+  border-width: 5px 3px 3px;
+  background-color: var(--floor);
+  background-image:
+    linear-gradient(90deg, #c1bbaa22 1px, transparent 1px),
+    linear-gradient(#c1bbaa22 1px, transparent 1px);
+  background-size: 8.333% 10%;
+  box-shadow: inset 2px 3px 0 #505b4930, 2px 4px 0 #b5bba6;
+}
+
+/* A recessed service door and paired sliding doors give the floor its orientation. */
+.meeting-map__backroom {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 21%;
+  height: 16%;
+  border: solid #9da492;
+  border-width: 0 2px 2px 0;
+  background: repeating-linear-gradient(135deg, #eae9dc 0 3px, #e0dfd0 3px 4px);
+}
+.meeting-map__backroom i {
+  position: absolute;
+  right: 12%;
+  bottom: -2px;
+  width: 30%;
+  height: 72%;
+  border: solid #899783;
+  border-width: 1px 1px 0 0;
+  border-radius: 0 100% 0 0;
+  background: var(--floor);
+  box-shadow: inset 2px 0 #8f9b86;
+}
+.meeting-map__doorway {
+  position: absolute;
+  bottom: -7px;
+  width: 17%;
+  height: 8px;
+  border-inline: 2px solid var(--plaster);
+  background: var(--paper);
+}
+.meeting-map__doorway::before, .meeting-map__doorway::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 24%;
+  height: 4px;
+  border-block: 1px solid #718d8a;
+  background: #d5e6e1;
+}
+.meeting-map__doorway::after { right: 0; }
+.meeting-map__doorway--out { left: 7.5%; }
+.meeting-map__doorway--in { left: 31.5%; }
+
+.meeting-map__point {
+  --rim: #7d674b;
+  --trim: #f3ddae;
+  --stock: #c8a264;
+  --deep: #ac8855;
+  position: absolute;
+  display: block;
+  min-width: 0;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #273d32;
+  font: inherit;
+}
+button.meeting-map__point { touch-action: manipulation; cursor: pointer; }
+button.meeting-map__point:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 0; }
+
+.meeting-map__unit {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rim);
+  border-radius: 3px;
+  background: var(--trim);
+  box-shadow: 1px 2px 0 var(--rim), 2px 4px 2px #554c321e;
+}
+.meeting-map__unit > i {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 1px;
+  background: linear-gradient(to right, var(--stock) 46%, var(--trim) 46% 55%, var(--deep) 55%);
+  box-shadow: inset 0 1px 0 #fff6;
+}
+.meeting-map__point:is([data-zone='juice'],[data-zone='dairy']) {
+  --rim: #4a6669;
+  --trim: #cddfdb;
+  --stock: #9fc3c4;
+  --deep: #88b0b4;
+}
+.meeting-map__point:is([data-zone='juice'],[data-zone='dairy']) .meeting-map__unit > i {
+  position: relative;
+  border: 1px solid #91b0b0;
+  background: linear-gradient(125deg, #bfdada 15%, #d7e8e6 16% 25%, #b7d3d3 26% 60%, #a1c3c5 61%);
+}
+.meeting-map__point:is([data-zone='juice'],[data-zone='dairy']) .meeting-map__unit > i::after {
+  content: '';
+  position: absolute;
+  inset: 25% 2px 25% auto;
+  width: 1px;
+  background: #759697;
+}
+.meeting-map__point[data-zone='juice'] .meeting-map__unit,
+.meeting-map__point[data-zone='produce'] .meeting-map__unit { flex-direction: row; }
+.meeting-map__point[data-zone='tea'] { --stock: #99ad79; --deep: #8b9a6d; --trim: #d7dec2; --rim: #566246; }
+.meeting-map__point[data-zone='sweets'] { --stock: #daa798; --deep: #c59589; --trim: #edd2c4; --rim: #7c5d51; }
+.meeting-map__point[data-zone='bakery'] { --stock: #ddb875; --deep: #c39a56; }
+.meeting-map__point[data-zone='bakery'] .meeting-map__unit > i {
+  background: repeating-linear-gradient(0deg, #d6b275 0 2px, #ead3a3 2px 4px);
+}
+.meeting-map__point[data-zone='produce'] { --rim: #725b3d; --trim: #d5bd8e; }
+.meeting-map__point[data-zone='produce'] .meeting-map__unit > i {
+  --fruit: #8caa64;
+  background: radial-gradient(ellipse, var(--fruit) 49%, transparent 55%) center / 33.3% 50%, #dce1bc;
+  border-bottom: 1px solid #a49d72;
+}
+.meeting-map__point[data-zone='produce'] .meeting-map__unit > i:nth-child(2) { --fruit: #d1a35c; }
+.meeting-map__point[data-zone='produce'] .meeting-map__unit > i:nth-child(3) { --fruit: #bf806a; }
+.meeting-map__point[data-zone='checkouts'] .meeting-map__unit {
+  --rim: #57655a;
+  --trim: #d1d7ca;
+  border-radius: 2px 2px 5px 2px;
+}
+.meeting-map__point[data-zone='checkouts'] .meeting-map__unit > i { display: none; }
+.meeting-map__point[data-zone='checkouts'] .meeting-map__unit::before {
+  content: '';
+  height: 58%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(0deg, #87938a 0 2px, #96a298 2px 3px);
+}
+.meeting-map__point[data-zone='checkouts'] .meeting-map__unit::after {
+  content: '';
+  width: 55%;
+  height: 23%;
+  margin-left: auto;
+  border: 1px solid #687c71;
+  background: #bdd3cc;
+}
+
+.meeting-map__point {
+  --leader: #57534d;
+  --stem: 7px;
+  --label-offset: -50%;
+}
+.meeting-map__point[data-selected='true'] { --leader: var(--color-meeting-action); }
+.meeting-map__point[data-selected='true'] .meeting-map__unit { outline: 3px solid var(--leader); outline-offset: 1px; }
+.meeting-map__check {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 1.375rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--color-meeting-action);
+  color: white;
+  pointer-events: none;
+}
+.meeting-map__check::before {
+  content: '';
+  width: .625rem;
+  height: .375rem;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.meeting-map__sign {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+}
+.meeting-map__sign::before, .meeting-map__bracket {
+  position: absolute;
+  pointer-events: none;
+}
+.meeting-map__sign::before {
+  content: '';
+  left: 0;
+  width: 2px;
+  height: var(--stem);
+  background: var(--leader);
+}
+.meeting-map__point[data-side='above'] .meeting-map__sign::before { bottom: 0; }
+.meeting-map__point[data-side='below'] .meeting-map__sign::before { top: 0; }
+
+/* Join paired racks and the checkout lanes at their ends before labelling the group. */
+.meeting-map__bracket { border: solid var(--leader); border-width: 0 2px 2px; min-height: 4px; }
+.meeting-map__point[data-side='above'] .meeting-map__bracket {
+  transform: translateY(-100%);
+  border-width: 2px 2px 0;
+}
+.meeting-map__name, .meeting-map__exit {
+  position: absolute;
+  width: max-content;
+  padding: 2px 4px;
+  color: #211b18;
+  border-radius: 4px;
+  font-size: clamp(.875rem, 4.6cqi, 1.125rem);
+  line-height: 1.13;
+  font-weight: 720;
+  text-align: center;
+}
+.meeting-map__name {
+  left: 0;
+  transform: translateX(var(--label-offset));
+  background: var(--floor);
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.meeting-map__point[data-side='above'] .meeting-map__name { bottom: var(--stem); }
+.meeting-map__point[data-side='below'] .meeting-map__name { top: var(--stem); }
+.meeting-map__point[data-zone='tea'] { --label-offset: -85%; }
+.meeting-map__point[data-zone='bakery'] { --label-offset: -78%; }
+.meeting-map__point[data-zone='checkouts'] { --label-offset: -56%; }
+.meeting-map__point:is([data-zone='bakery'], [data-zone='dairy']) .meeting-map__name { width: min-content; }
+.meeting-map__point[data-side='door'] .meeting-map__sign::before { display: none; }
+.meeting-map__point[data-side='door']::before {
+  content: '';
+  position: absolute;
+  bottom: 55%;
+  left: 50%;
+  width: 12px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: #3a302c;
+  clip-path: polygon(50% 0, 100% 34%, 62% 34%, 62% 100%, 38% 100%, 38% 34%, 0 34%);
+  pointer-events: none;
+}
+.meeting-map__point[data-side='door'] .meeting-map__name {
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+}
+.meeting-map__point[data-selected='true'] .meeting-map__name {
+  background: var(--color-meeting-action);
+  color: white;
+  font-weight: 750;
+}
+button.meeting-map__point:not([data-selected='true']):hover .meeting-map__name {
+  color: var(--color-meeting-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.meeting-map__exit {
+  left: 14%;
+  top: 101%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  color: #342c27;
+}
+@container (max-width: 22rem) {
+  .meeting-map__point[data-zone='dairy'] { --label-offset: -40%; }
+  .meeting-map__point[data-zone='tea'] { --label-offset: -99%; }
+  .meeting-map__point[data-zone='checkouts'] { --label-offset: -67%; }
+  .meeting-map__point[data-zone='tea'] .meeting-map__name { width: min-content; }
+}
+@media (max-width: 30rem) {
+  .meeting-map__caption { padding: 12px 10px 0; }
+  .meeting-map__direction, .meeting-map__pan-hint { margin-inline: 10px; }
+  .meeting-map__paper { padding: 13px 6px 25px; }
+}
+@media (forced-colors: active) {
+  .meeting-map__point[data-selected='true'] .meeting-map__name { outline: 3px solid Highlight; }
+  .meeting-map__floor, .meeting-map__unit, .meeting-map__bracket { border-color: CanvasText; }
+  .meeting-map__check { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Canvas; }
+  .meeting-map__sign::before, .meeting-map__point[data-side='door']::before { background: CanvasText; }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Карточка товара · Варианты дизайна «У полки»</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="data.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="gallery-header">
+    <div class="header-inner">
+      <a class="brand" href="#all" aria-label="У полки, все варианты"><span class="brand-mark" aria-hidden="true"></span>У полки</a>
+      <img class="header-shelf" src="../header-shelf.webp" alt="" width="836" height="194">
+      <nav class="top-nav" aria-label="Разделы галереи">
+        <a href="#all" data-all>Все варианты</a><a href="#research" data-research>Исследование</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="gallery" tabindex="-1">
+    <section id="overview" aria-labelledby="overview-title">
+      <header class="intro">
+        <h1 id="overview-title">Карточка <em>товара</em></h1>
+        <p>10 сценариев на примере хлопьев «Мистраль». Откройте вариант, чтобы попробовать его на компьютере и телефоне.</p>
+      </header>
+      <div class="concept-grid" id="concepts"></div>
+    </section>
+    <section id="detail" aria-labelledby="variant-name" hidden>
+      <div class="detail-top">
+        <a href="#all">← Все варианты</a>
+        <div class="field"><label for="variant-picker">Вариант</label><select id="variant-picker"></select></div>
+      </div>
+      <header class="detail-head">
+        <div><h1 id="variant-name" tabindex="-1"></h1><p id="variant-summary"></p></div>
+        <div class="detail-controls">
+          <div class="field"><label for="device">Телефон</label><select id="device">
+            <option value="320x568">320 × 568</option>
+            <option value="360x800">360 × 800</option>
+            <option value="390x844" selected>390 × 844</option>
+            <option value="430x932">430 × 932</option>
+            <option value="844x390">844 × 390</option>
+          </select></div>
+          <div class="field"><label for="text-size">Размер текста</label><select id="text-size"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></div>
+        </div>
+      </header>
+      <div class="state-preview" id="task-states" role="group" aria-label="Показать раздел в обоих превью" hidden>
+        <span>Показать в обоих превью</span>
+        <button type="button" data-section="home" aria-pressed="true">Выбор</button>
+        <button type="button" data-section="ingredients" aria-pressed="false">Состав</button>
+        <button type="button" data-section="shelf" aria-pressed="false">Полка</button>
+        <button type="button" data-section="help" aria-pressed="false">Вызов</button>
+      </div>
+      <div class="preview-pair">
+        <figure class="figure-preview" data-view="desktop">
+          <figcaption><b>Компьютер</b><span>1120 × 760</span><a class="preview-open" target="_blank" rel="noopener" aria-label="Открыть десктопное превью в новой вкладке">↗</a></figcaption>
+          <div class="preview-viewport"><div class="frame-shell"><iframe title="Десктопное превью"></iframe></div></div>
+        </figure>
+        <figure class="figure-preview" data-view="phone">
+          <figcaption><b>Телефон</b><span id="phone-size">390 × 844</span><a class="preview-open" target="_blank" rel="noopener" aria-label="Открыть мобильное превью в новой вкладке">↗</a></figcaption>
+          <div class="preview-viewport"><div class="frame-shell"><iframe title="Мобильное превью"></iframe></div></div>
+        </figure>
+      </div>
+      <div class="detail-note"><p id="variant-test"></p><p>Вызов сотрудника и повторное сканирование работают в деморежиме.</p></div>
+    </section>
+    <section id="research" aria-labelledby="research-title" hidden>
+      <header class="intro research-intro">
+        <div><a href="#all">← Все варианты</a><h1 id="research-title">Как устроены <em>карточки в магазинах</em></h1><p>Исследование сравнивает открытые карточки X5 и зарубежных магазинов. Ниже показано, что из каждого примера применено в «У полки».</p></div>
+        <img src="../search-apple.webp" alt="" width="120" height="120">
+      </header>
+      <div class="source-list" id="references"></div>
+      <section class="findings">
+        <h2>Что проверить в «Выборе задачи»</h2>
+        <ul>
+          <li>Дать покупателю три задания: узнать состав, найти полку и позвать сотрудника. Проверить, какое действие он нажимает первым.</li>
+          <li>После сканирования проверить, замечает ли покупатель вес и цену, прежде чем открывает раздел.</li>
+          <li>Попросить объяснить, куда подойдёт сотрудник и как отменить запрос. Повторить при увеличенном тексте.</li>
+        </ul>
+      </section>
+      <p class="method">Веб-страницы проверены 26 ноября 2026 года. Сопоставлялись реальные карточки хлопьев и публичная структура страниц. Instacart и «ВкусВилл» также проверены визуально. Часть других сайтов показала проверку доступа.</p>
+      <details class="asset-note">
+        <summary>Как сделано фото для рецепта</summary>
+        <p>Фото примера подачи создано встроенным ImageGen. Файл сохранён рядом с галереей.</p>
+        <p lang="en">Use case: photorealistic-natural. Asset for a Russian grocery product detail, recipe concept. Generate a premium, natural editorial food photograph, landscape 3:2. Close near-overhead crop of a single cream ceramic bowl with a thin cranberry-red rim, filled with creamy rolled oatmeal, overlapping slices of pear, blueberries, and a light dusting of cinnamon. One folded raspberry gingham napkin and a small spoon on a pale butter-yellow breakfast table, subtle sunlight entering from upper left. Keep the bowl centered with good negative space and safe cropping at 4:3 and 1:1, bold color accents but natural food textures. A contemporary magazine photograph. No words, labels, retail packaging, people, logo, watermark, borders or typography.</p>
+        <a href="breakfast.jpg">Открыть фото</a>
+      </details>
+    </section>
+    <noscript>Для переключения вариантов включите JavaScript.</noscript>
+  </main>
+</body>
+</html>
